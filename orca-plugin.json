@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "loadcap",
+  "name": "Loadcap build queue",
+  "version": "0.1.0",
+  "description": "See which builds and tests of your agents run, which wait, and what they wait for. Needs loadcap (free, macOS and Linux), which gives heavy commands from all worktrees one queue.",
+  "author": { "name": "Ibrahem-al", "url": "https://github.com/Ibrahem-al" },
+  "repository": "https://github.com/Ibrahem-al/loadcap-panel",
+  "homepage": "https://github.com/Ibrahem-al/loadcap",
+  "license": "Apache-2.0",
+  "engines": { "orca": ">=1.4.248" },
+  "pluginApi": 1,
+  "execution": "trusted-worker",
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      { "id": "queue", "title": "Build queue", "icon": "gauge", "entry": "src/panel.html", "ui": "html" }
+    ]
+  },
+  "capabilities": [],
+  "screenshots": [
+    {
+      "path": "images/queue.png",
+      "alt": "Orca with three terminals and the Build queue panel: web tests run, api tests and the docs build wait, with place and reason.",
+      "caption": "A small demo project: one test run at work, two commands waiting their turn."
+    }
+  ]
+}

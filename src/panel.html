@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Build queue</title>
+    <style>
+      body { margin: 0; padding: 12px; font: 13px/1.45 var(--orca-font-sans); color: var(--orca-foreground); background: var(--orca-background); }
+      p { margin: 0 0 8px; }
+      ul { list-style: none; margin: 12px 0 0; padding: 0; }
+      li { padding: 8px 0; border-top: 1px solid var(--orca-border); overflow-wrap: anywhere; }
+      small, .quiet { color: var(--orca-muted-foreground); }
+      code { font-family: var(--orca-font-mono); font-size: 12px; }
+      button { font: inherit; padding: 4px 10px; color: var(--orca-secondary-foreground); background: var(--orca-secondary); border: 1px solid var(--orca-border); border-radius: var(--orca-radius); cursor: pointer; }
+    </style>
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body><main id="root" aria-live="polite"></main></body>
+</html>

@@ -1,0 +1,20 @@
+id = "loadcap"
+name = "Loadcap build queue"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Popup with the builds and tests of all panes: which run, which wait and why. Needs loadcap."
+platforms = ["macos", "linux"]
+
+[[actions]]
+id = "queue"
+title = "Loadcap: show the build queue"
+contexts = ["global"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin loadcap --entrypoint queue"]
+
+[[panes]]
+id = "queue"
+title = "Build queue"
+placement = "popup"
+width = "80%"
+height = "60%"
+command = ["bash", "queue.sh"]
