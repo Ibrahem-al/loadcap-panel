@@ -1,0 +1,11 @@
+#!/bin/sh
+# One short text for a status bar, such as "loadcap: 2 running, 1 waiting". Empty when nothing runs or waits.
+PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin"
+loadcap status --json 2>/dev/null | awk '
+  /^    "running": [0-9]/ { running = $2 + 0 }
+  /^    "queued": [0-9]/  { waiting = $2 + 0 }
+  END {
+    if (running) text = running " running"
+    if (waiting) text = text (text ? ", " : "") waiting " waiting"
+    if (text) print "loadcap: " text
+  }'
