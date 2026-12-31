@@ -1,0 +1,7 @@
+{
+  "id": "loadcap",
+  "name": "Loadcap build queue",
+  "description": "See which builds and tests of your agents run, which wait, and what they wait for. Needs loadcap (free, macOS and Linux) on the host.",
+  "media": ["assets/queue.png"],
+  "requirements": { "paseo": ">=0.22.2" }
+}
