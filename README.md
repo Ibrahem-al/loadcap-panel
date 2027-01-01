@@ -7,7 +7,7 @@ The queue of [loadcap](https://github.com/Ibrahem-al/loadcap) where you already 
 
 - **Orca:** a panel in the right sidebar. Open [its page](https://orca.dev/plugins/ibrahem-al/loadcap-panel) and choose "Open in Orca".
 - **Herdr:** a popup. `herdr plugin install Ibrahem-al/loadcap-panel/herdr`, then open "Loadcap: show the build queue".
-- **Paseo:** an icon with the number of waiting commands, and a panel. `paseo plugin add github:Ibrahem-al/loadcap-panel:paseo/loadcap` ([picture](paseo/loadcap/assets/queue.png)).
+- **Paseo:** an icon with the number of waiting commands, and a panel. [Its page](https://paseo.sh/plugins/ibrahem-al/loadcap), or `paseo plugin add github:Ibrahem-al/loadcap-panel:paseo/loadcap` ([picture](paseo/loadcap/assets/queue.png)).
 
 All three show which builds and tests run, which wait, and what they wait for. Like the parts for tmux, WezTerm and Neovim they only read
 `loadcap status`, change nothing and send nothing anywhere.
