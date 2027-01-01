@@ -21,15 +21,16 @@ function useQueue(hostId: string, seconds: number) {
   });
 }
 
-/** Running first, then the waiting ones in their order. */
+/** Running first, then the waiting ones in their order, also those that were paused while they waited. */
 function ordered(jobs: readonly Job[]) {
-  const place = (job: Job) => (job.state === "queued" ? 1000 + (job.position ?? 999) : 0);
+  const place = (job: Job) => job.position ?? (job.state === "queued" ? 9999 : 0);
   return [...jobs].sort((a, b) => place(a) - place(b));
 }
 
 function detail(job: Job) {
-  if (job.state !== "queued") return job.state;
-  return [job.position ? `number ${job.position} in the queue` : "waiting", job.reason].filter(Boolean).join(", ");
+  const place = job.position ? `number ${job.position} in the queue` : "";
+  if (job.state !== "queued") return [job.state, place].filter(Boolean).join(", ");
+  return [place || "waiting", job.reason].filter(Boolean).join(", ");
 }
 
 function summary(counts: Record<string, number>) {

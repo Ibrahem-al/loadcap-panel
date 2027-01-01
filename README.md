@@ -16,7 +16,8 @@ You need loadcap itself (macOS and Linux, free): `brew install ibrahem-al/tap/lo
 started with `loadcap run --` take turns and appear here. `loadcap agents install --claude --hooks` lets Claude Code do that by itself (`--codex` for Codex).
 
 Orca asks before it loads the panel, because it runs a small program on your computer: [src/worker.mjs](src/worker.mjs), 32 lines, which calls
-`loadcap status --json`. Tried in Orca 1.4.328 on Ubuntu 24.04, in Herdr 0.9.5 on macOS, and in the browser app of Paseo 0.22.2 and 0.23.2 on macOS.
+`loadcap status --json`. Tried in Orca 1.4.328 on Ubuntu 24.04, in Herdr 0.9.5 on macOS, and in the browser app of Paseo on macOS (0.22.2 and 0.23.2;
+0.23.3 with loadcap 0.8.0).
 
 Paseo asks too: the plugin runs the same command on the computer where Paseo's daemon runs ([server/queue.ts](paseo/loadcap/server/queue.ts), 44 lines), and
 your connected Paseo apps show the answer. [What it reads and sends](paseo/loadcap/OVERVIEW.md).
