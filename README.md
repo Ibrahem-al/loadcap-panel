@@ -80,7 +80,8 @@ With lualine: `lualine_x = { function() return require("loadcap").line() end }`.
 ## What was tried
 
 With loadcap 0.5.1 on macOS: tmux 3.8, zsh 5.9, Neovim 0.13.0 and WezTerm 20240203. In WezTerm the text was read from its configuration by a
-server without a window; nobody has looked at it in the tab bar yet. Not tried: the plugin managers named here, lualine, and Linux for these four.
+server without a window; nobody has looked at it in the tab bar yet. With loadcap 0.8.0 on macOS: only the text for tmux
+and the program behind Orca's panel, each called on its own. Not tried: the plugin managers named here, lualine, and Linux for these four.
 
 ## License
 
